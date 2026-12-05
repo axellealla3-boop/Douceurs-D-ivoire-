@@ -548,7 +548,7 @@ async function notify(subject, message, extra) {
   if (!CONFIG.cleWeb3forms) return false;
   try {
     const r = await fetch("https://api.web3forms.com/submit", {method:"POST", headers:{"Content-Type":"application/json", Accept:"application/json"},
-      body:JSON.stringify(Object.assign({access_key:CONFIG.cleWeb3forms, subject, from_name:"Site Douceurs d'Ivoire", message}, extra || {}))});
+      body:JSON.stringify(Object.assign({access_key:CONFIG.cleWeb3forms, subject, from_name:"Douceurs d'Ivoire", message}, extra || {}))});
     const j = await r.json(); return !!j.success;
   } catch (x) { return false; }
 }
@@ -567,14 +567,14 @@ $("#form").addEventListener("submit", async e => {
   const edit = !!current;
   const num = current || "DI-" + Date.now().toString(36).slice(-5).toUpperCase();
   const [y, m, dd] = v("date").split("-");
-  const head = edit ? `MODIFICATION de la commande ${num} (elle remplace la précédente)` : `Nouvelle commande ${num}`;
+  const head = edit ? `Commande ${num} modifiée (elle remplace la précédente)` : `Nouvelle commande ${num}`;
   const body = [...cart.map(l => { const x = lineData(l); return `• ${l.q} × ${x.label} (${x.b.n}) = ${eur(x.unit * l.q)}`; }),
     t.del ? `• Livraison = ${eur(t.del)}` : "", `TOTAL : ${eur(t.tot)}`, "",
     `Nom : ${v("nom")}`, `Tél : ${v("tel")}`, v("mail") ? `E-mail : ${v("mail")}` : "",
     `${mode.value === "livraison" ? "Livraison" : "Retrait"} le ${dd}/${m}/${y}`, mode.value === "livraison" ? `Adresse : ${v("adresse")}` : "",
     `Paiement : ${pay.t}`, v("msg") ? `Commentaire : ${v("msg")}` : ""].filter(Boolean).join("\n");
   const btn = $("#form button[type=submit]"); btn.disabled = true; btn.textContent = "Envoi en cours…";
-  const sent = await notify(`${head} - ${v("nom")} - ${eur(t.tot)}`, body, v("mail") ? {replyto:v("mail")} : {});
+  const sent = await notify(edit ? `Commande ${num} modifiée par ${v("nom")}` : `Nouvelle commande ${num} de ${v("nom")}`, body, v("mail") ? {replyto:v("mail")} : {});
   btn.disabled = false; btn.textContent = "Valider ma commande";
   current = num;
   const wa = waLink(`Bonjour Douceurs d'Ivoire ! ${head}\n\n${body}`);
@@ -602,8 +602,8 @@ $("#form").addEventListener("submit", async e => {
     $("#box").scrollIntoView();
   };
   $("#cancel").onclick = async () => {
-    const ctext = `ANNULATION de la commande ${num}\n\nNom : ${v("nom")}\nTél : ${v("tel")}`;
-    const ok = await notify(`ANNULATION commande ${num} - ${v("nom")}`, ctext);
+    const ctext = `Annulation de la commande ${num}\n\nNom : ${v("nom")}\nTél : ${v("tel")}`;
+    const ok = await notify(`Commande ${num} annulée par ${v("nom")}`, ctext);
     done.innerHTML = ok ? `<h3>Commande ${num} annulée</h3><p>C'est noté, on ne la préparera pas. À bientôt !</p>
       <p><button class="btn alt" type="button" id="again2">Passer une nouvelle commande</button></p>`
       : `<h3>Commande ${num} annulée</h3>
@@ -626,7 +626,7 @@ $("#avisForm").addEventListener("submit", async e => {
   const out = $("#avisOk");
   if (!p || !c) { out.textContent = "Indique ton prénom et ton commentaire."; return; }
   const text = `Nouvel avis : ${n}/5\nPrénom : ${p}\nBox : ${bx || "non précisée"}\n\n${c}`;
-  const ok = await notify(`Nouvel avis ${n}/5 - ${p}`, text);
+  const ok = await notify(`Nouvel avis de ${p}`, text);
   if (ok) { out.textContent = "Merci pour ton avis ! Il apparaîtra sur le site après relecture."; $("#avisForm").reset(); }
   else out.innerHTML = `Merci ! Dernière étape : <a href="${waLink("Bonjour Douceurs d'Ivoire ! " + text)}" target="_blank" rel="noopener">envoie-nous ton avis sur WhatsApp</a>.`;
 });
