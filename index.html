@@ -69,6 +69,7 @@ nav a.l:hover{color:var(--orD)}
 .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 32px;margin-bottom:34px}
 .head p{max-width:46ch;margin:0;color:var(--soft)}
 .boxes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:18px}
+.head .launchpill{display:inline-block;border:2px solid #f77f00;margin:0 0 18px;background:#1f1812;color:#ffa04a;font:800 18px/1 "Baloo 2",sans-serif;padding:10px 16px;border-radius:999px;transform:rotate(-2deg)}
 .box{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:12px}
 .box .top{display:flex;justify-content:space-between;align-items:start;gap:12px}
 .box .price{font:800 30px/1 "Baloo 2",sans-serif;color:var(--orD);white-space:nowrap}
@@ -195,7 +196,7 @@ footer a{color:#fff;font-weight:600}
         <a class="btn" href="#box">Choisir ma box</a>
         <a class="btn alt" href="#histoire">Notre histoire</a>
       </div>
-      <div class="facts"><span><b>3 farces</b> thon, viande, jambon-fromage</span><span><b>Dès 4 €</b> la box</span><span><b>100 %</b> fait maison</span></div>
+      <div class="facts"><span><b>3 farces</b> thon, viande, jambon-fromage</span><span><b>Dès 4 €</b> la box, prix de lancement</span><span><b>100 %</b> fait maison</span></div>
     </div>
     <div class="pic" role="img" aria-label="Une montagne de pastels dorés, en trois bandes aux couleurs du drapeau ivoirien">
       <div></div><div></div><div></div>
@@ -212,7 +213,8 @@ footer a{color:#fff;font-weight:600}
 <section class="band" id="box">
   <div class="wrap">
     <div class="head">
-      <h2>Choisis ta box, on s'occupe de l'enjaillement</h2>
+      <div><p class="launchpill">Prix de lancement jusqu'au 31 janvier !</p>
+      <h2>Choisis ta box, on s'occupe de l'enjaillement</h2></div>
       <p>Pour un petit creux, un goûter entre amis ou une grosse fête : il y a une box pour chaque faim. Sur les grandes box, tu choisis ta farce.</p>
     </div>
     <div class="boxes" id="boxes">
